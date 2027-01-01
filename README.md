@@ -5,8 +5,8 @@ A zsh function that inspects the proxy environment variables loaded by running p
 ## Dependencies
 
 - zsh
-- `pgrep`, `ps`, `tr`, `cut`, and `sort`
-- `rg` (ripgrep)
+- `pgrep` and `ps`
+- `python3`
 
 ## Installation
 
@@ -46,7 +46,7 @@ proxy-check ChatGPT
 proxy-check ChatGPT "Visual Studio Code"
 ```
 
-For each matching process, `proxy-check` prints the PID, the first 120 characters of its command line, and sorted unique lines matching `http_proxy`, `https_proxy`, `all_proxy`, or `no_proxy` (case-insensitive). If none are present, it prints `(no proxy env)`.
+For each matching process, `proxy-check` outputs a JSON array grouped by pattern. Each process entry contains `pid`, `name`, `command`, and `proxy_env` (a sorted map of `http_proxy`, `https_proxy`, `all_proxy`, and `no_proxy`, case-insensitive). If none are present, `proxy_env` is `{}`.
 
 Calling `proxy-check` without arguments prints a usage line to stderr and returns exit status `1`.
 
