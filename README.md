@@ -50,6 +50,12 @@ For each matching process, `proxy-check` outputs a JSON array grouped by pattern
 
 Calling `proxy-check` without arguments prints a usage line to stderr and returns exit status `1`.
 
+To filter the output with `jq` and show only `pid`, `name`, and `proxy_env`:
+
+```zsh
+proxy-check "Visual Studio Code" | jq '.[].processes[] | {pid, name, proxy_env}'
+```
+
 ## License
 
 MIT
